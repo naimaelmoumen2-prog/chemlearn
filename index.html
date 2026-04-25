@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ChemLearn - Plateforme de Chimie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#4f46e5;
+  --secondary:#7c3aed;
+  --accent:#f59e0b;
+}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#f9fafb;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);
+}
+
+.hero h1{
+  font-size:60px;
+}
+
+.hero p{
+  max-width:600px;
+  font-size:20px;
+}
+
+.btn{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#ff7a18,#ff4d6d);
+  color:white;
+}
+
+/* SECTIONS */
+section{
+  padding:100px 20px;
+  text-align:center;
+}
+
+.course-card{
+  background:white;
+  padding:20px;
+  margin:15px auto;
+  max-width:450px;
+  border-radius:10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* QUIZ */
+.quiz-box{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:400px;
+  margin:auto;
+}
+
+.answer{
+  display:block;
+  margin:10px;
+}
+
+/* VIDEO SIM */
+.sim-card{
+  background:white;
+  margin:20px auto;
+  padding:20px;
+  max-width:600px;
+  border-radius:10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+iframe{
+  width:100%;
+  height:350px;
+  border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>ChemLearn</h2>
+  <div>
+    <a href="#home">Accueil</a>
+    <a href="#cours">Cours</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#sim">Simulations</a>
+    <a href="#about">À propos</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Apprendre la Chimie</h1>
+  <p>
+    Maîtrisez la chimie grâce à des cours interactifs,
+    des simulations réelles et des quiz intelligents.
+  </p>
+  <button class="btn btn-primary" onclick="scrollToSection('cours')">
+    Commencer
+  </button>
+</section>
+
+<!-- COURS -->
+<section id="cours">
+  <h2>📚 Cours</h2>
+
+  <div class="course-card">
+    <h3>Atomes</h3>
+    <p>Les atomes sont les unités de base de la matière.</p>
+  </div>
+
+  <div class="course-card">
+    <h3>Molécules</h3>
+    <p>Les molécules sont des assemblages d’atomes liés ensemble.</p>
+  </div>
+
+  <div class="course-card">
+    <h3>Réactions chimiques</h3>
+    <p>Les réactions transforment des substances en nouvelles substances.</p>
+  </div>
+
+  <div class="course-card">
+    <h3>Acides & Bases</h3>
+    <p>Découvrez le pH, les acides forts, les bases et les indicateurs colorés.</p>
+  </div>
+
+  <div class="course-card">
+    <h3>Tableau périodique</h3>
+    <p>Organisation des éléments selon leurs propriétés.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2>🧠 Quiz</h2>
+
+  <div class="quiz-box">
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <button class="btn btn-primary" onclick="nextQuestion()">Suivant</button>
+    <p id="result"></p>
+  </div>
+</section>
+
+<!-- SIMULATIONS -->
+<section id="sim">
+  <h2>⚗️ Simulations Réelles</h2>
+
+  <div class="sim-card">
+    <h3>Simulation : pH et Acides-Bases (PhET)</h3>
+    <iframe src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_fr.html"></iframe>
+    <p><a href="https://phet.colorado.edu/fr/simulation/ph-scale" target="_blank">Source : PhET – University of Colorado Boulder</a></p>
+  </div>
+
+  <div class="sim-card">
+    <h3>Simulation : États de la matière</h3>
+    <iframe src="https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_fr.html"></iframe>
+  </div>
+
+  <div class="sim-card">
+    <h3>Vidéo : Liaison chimique (FuseSchool)</h3>
+    <iframe src="https://www.youtube.com/embed/QXT4OVM4vXI"></iframe>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>À propos de la conceptrice</h2>
+  <div class="course-card">
+    <h3>Naima ELMOUMEN</h3>
+    <p>Étudiante en Master IPDS à l'École Supérieure de l'Éducation et de la Formation – Ait Melloul.</p>
+    <p>Créatrice et développeuse de la plateforme ChemLearn.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 ChemLearn — Plateforme éducative
+</footer>
+
+<script>
+
+/* SCROLL */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* QUIZ */
+const quiz = [
+  { question:"H2O est :", answers:["Oxygène","Eau","Hydrogène"], correct:1 },
+  { question:"NaCl est :", answers:["Sucre","Sel","Acide"], correct:1 },
+  { question:"Le pH 1 signifie :", answers:["Très acide","Neutre","Très basique"], correct:0 },
+  { question:"Un atome contient :", answers:["Protons, neutrons, électrons","Uniquement protons","Uniquement électrons"], correct:0 }
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+  document.getElementById("question").innerText = quiz[current].question;
+  let answersDiv=document.getElementById("answers");
+  answersDiv.innerHTML="";
+
+  quiz[current].answers.forEach((a,i)=>{
+    answersDiv.innerHTML+=`
+    <label class="answer">
+      <input type="radio" name="answer" value="${i}">
+      ${a}
+    </label>`;
+  });
+}
+
+function nextQuestion(){
+  let selected=document.querySelector('input[name="answer"]:checked');
+  if(!selected) return;
+
+  if(parseInt(selected.value)===quiz[current].correct) score++;
+
+  current++;
+
+  if(current<quiz.length){
+    loadQuestion();
+  }else{
+    document.querySelector(".quiz-box").innerHTML=
+    `<h2>Votre Score : ${score}/${quiz.length}</h2>`;
+  }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
